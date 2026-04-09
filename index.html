@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+      JoSAALive — JEE Rank Predictor &amp; JoSAA 2026 Counselling Tracker
+    </title>
+    <meta
+      name="description"
+      content="Predict which IIT, NIT, IIIT and GFTI you can get with your JEE rank. Live JoSAA 2026 allotment tracker, round schedule, and college cutoff explorer."
+    />
+    <meta
+      name="keywords"
+      content="JoSAA 2026, JEE rank predictor, IIT NIT IIIT college predictor, JoSAA counselling tracker, JEE cutoff 2026, college for JEE rank"
+    />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Canonical — tells Google the live site is the authoritative source -->
+    <link rel="canonical" href="https://www.josaalive.in" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://sathyanarayanan-v.github.io/josaa-live/"
+    />
+    <meta
+      property="og:title"
+      content="JoSAALive — JEE Rank Predictor &amp; JoSAA 2026 Tracker"
+    />
+    <meta
+      property="og:description"
+      content="Predict which IIT, NIT, IIIT and GFTI you can get with your JEE rank. Crowd-sourced JoSAA 2026 allotment tracker updated live every round."
+    />
+    <meta property="og:image" content="https://www.josaalive.in/og-image.png" />
+    <meta property="og:site_name" content="JoSAALive" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="JoSAALive — JEE Rank Predictor &amp; JoSAA 2026 Tracker"
+    />
+    <meta
+      name="twitter:description"
+      content="Predict IIT, NIT, IIIT college options for your JEE rank. Live JoSAA 2026 allotment tracker."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.josaalive.in/og-image.png"
+    />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "JoSAALive",
+            "url": "https://www.josaalive.in",
+            "description": "JoSAA 2026 rank predictor and crowd-sourced counselling tracker for JEE students",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://www.josaalive.in/rank/{rank}",
+              "query-input": "required name=rank"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "JoSAALive",
+            "url": "https://www.josaalive.in",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "description": "JoSAA 2026 rank predictor and crowd-sourced counselling tracker for JEE students",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "INR"
+            }
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --gold: #e6aa68;
+        --bg: #141414;
+        --surface: #1e1e1e;
+        --border: #2e2e2e;
+        --text: #f0f0f0;
+        --text-2: #c0c0c0;
+        --text-4: #777;
+        --success: #4ade80;
+        --info: #60a5fa;
+        --radius: 10px;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      a {
+        color: var(--gold);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Header */
+      header {
+        border-bottom: 1px solid var(--border);
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--gold);
+      }
+
+      .logo span {
+        font-weight: 400;
+        color: var(--text-4);
+        font-size: 14px;
+        margin-left: 8px;
+      }
+
+      .btn {
+        background: var(--gold);
+        color: #1a1000;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 8px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* Main */
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+
+      h1 {
+        font-size: clamp(24px, 5vw, 38px);
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 12px;
+      }
+
+      h1 em {
+        font-style: normal;
+        color: var(--gold);
+      }
+
+      .subtitle {
+        font-size: 16px;
+        color: var(--text-2);
+        margin-bottom: 36px;
+        max-width: 560px;
+      }
+
+      .cta-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 56px;
+      }
+
+      .btn-outline {
+        border: 1px solid var(--border);
+        color: var(--text-2);
+        font-size: 14px;
+        padding: 8px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-outline:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+        text-decoration: none;
+      }
+
+      /* Feature cards */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin-bottom: 56px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+
+      .card-icon {
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+
+      .card h3 {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: var(--text);
+      }
+
+      .card p {
+        font-size: 13px;
+        color: var(--text-2);
+        line-height: 1.55;
+      }
+
+      /* Section */
+      section {
+        margin-bottom: 48px;
+      }
+
+      h2 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      /* Rank grid */
+      .rank-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .rank-link {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 6px 14px;
+        font-size: 13px;
+        color: var(--text-2);
+        text-decoration: none;
+        transition: border-color 0.15s;
+      }
+
+      .rank-link:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+        text-decoration: none;
+      }
+
+      .more-ranks {
+        font-size: 13px;
+        color: var(--text-4);
+      }
+
+      /* JoSAA explainer */
+      .explainer p {
+        font-size: 14px;
+        color: var(--text-2);
+        line-height: 1.7;
+        margin-bottom: 10px;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 24px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--text-4);
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      footer a {
+        color: var(--text-4);
+      }
+      footer a:hover {
+        color: var(--gold);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        JoSAALive
+        <span>josaalive.in</span>
+      </div>
+      <a href="https://www.josaalive.in" class="btn">Visit Site →</a>
+    </header>
+
+    <main>
+      <h1>
+        JEE Rank Predictor &amp;<br /><em>JoSAA 2026</em> Counselling Tracker
+      </h1>
+      <p class="subtitle">
+        Know which IITs, NITs, IIITs and GFTIs you can get with your rank.
+        Crowd-sourced allotment data, round schedules, and cutoff analysis — all
+        free.
+      </p>
+
+      <div class="cta-row">
+        <a href="https://www.josaalive.in/predictor" class="btn"
+          >Try the Predictor →</a
+        >
+        <!-- <a href="https://www.josaalive.in" class="btn-outline">Live Tracker</a> -->
+        <a href="https://www.josaalive.in/rounds" class="btn-outline"
+          >Round Schedule</a
+        >
+      </div>
+
+      <!-- Features -->
+      <div class="features">
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>Rank Predictor</h3>
+          <p>
+            Enter your JEE rank, quota (AI/HS/OS), category
+            (OPEN/OBC/SC/ST/EWS), and gender. Get safe, likely, and reach
+            options from JoSAA 2025 cutoff data. Results grouped IIT → NIT →
+            IIIT → GFTI.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📡</div>
+          <h3>Live Allotment Tracker</h3>
+          <p>
+            Real students submit their round results as they happen. See what
+            rank ranges are getting which colleges and branches across all
+            institute types — updated throughout every round.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <h3>Round Guide</h3>
+          <p>
+            All JoSAA 2026 round dates, choice-fill windows, and reporting
+            deadlines. Plus a clear breakdown of freeze, float, and slide — what
+            each means and when to use it.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rank Pages -->
+      <section>
+        <h2>College Options by JEE Rank</h2>
+        <div class="rank-grid">
+          <a href="https://www.josaalive.in/rank/500" class="rank-link"
+            >Rank 500</a
+          >
+          <a href="https://www.josaalive.in/rank/1000" class="rank-link"
+            >Rank 1,000</a
+          >
+          <a href="https://www.josaalive.in/rank/2000" class="rank-link"
+            >Rank 2,000</a
+          >
+          <a href="https://www.josaalive.in/rank/3000" class="rank-link"
+            >Rank 3,000</a
+          >
+          <a href="https://www.josaalive.in/rank/5000" class="rank-link"
+            >Rank 5,000</a
+          >
+          <a href="https://www.josaalive.in/rank/7500" class="rank-link"
+            >Rank 7,500</a
+          >
+          <a href="https://www.josaalive.in/rank/10000" class="rank-link"
+            >Rank 10,000</a
+          >
+          <a href="https://www.josaalive.in/rank/15000" class="rank-link"
+            >Rank 15,000</a
+          >
+          <a href="https://www.josaalive.in/rank/20000" class="rank-link"
+            >Rank 20,000</a
+          >
+          <a href="https://www.josaalive.in/rank/25000" class="rank-link"
+            >Rank 25,000</a
+          >
+          <a href="https://www.josaalive.in/rank/35000" class="rank-link"
+            >Rank 35,000</a
+          >
+          <a href="https://www.josaalive.in/rank/50000" class="rank-link"
+            >Rank 50,000</a
+          >
+        </div>
+        <p class="more-ranks">
+          500 rank pages available from rank 100 to 50,000 →
+          <a href="https://www.josaalive.in/predictor"
+            >use the full predictor</a
+          >
+          for any rank.
+        </p>
+      </section>
+
+      <!-- What is JoSAA -->
+      <section class="explainer">
+        <h2>What is JoSAA Counselling?</h2>
+        <p>
+          JoSAA (Joint Seat Allocation Authority) conducts the joint counselling
+          process for admission to IITs, NITs, IIITs, and other Government
+          Funded Technical Institutes (GFTIs) based on JEE Main and JEE Advanced
+          ranks. In 2026, JoSAA will conduct 6 rounds of seat allocation from
+          June to July.
+        </p>
+        <p>
+          Each round, students who have been allotted a seat must choose to
+          <strong>Freeze</strong> (accept the seat and exit),
+          <strong>Float</strong> (accept but try for a better branch at the same
+          institute), or <strong>Slide</strong> (accept but try for a better
+          institute). Understanding these choices is critical to getting the
+          best possible outcome.
+        </p>
+        <p>
+          <a href="https://www.josaalive.in/next-steps"
+            >Read the freeze / float / slide guide →</a
+          >
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p style="margin-bottom: 8px">
+        <a href="https://www.josaalive.in">josaalive.in</a> &nbsp;·&nbsp;
+        <a href="https://www.josaalive.in/predictor">Predictor</a> &nbsp;·&nbsp;
+        <a href="https://www.josaalive.in/rounds">Rounds</a> &nbsp;·&nbsp;
+        <a href="https://www.josaalive.in/next-steps">Next Steps</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/sathyanarayanan-v/josaa-live/issues"
+          >Report an issue</a
+        >
+      </p>
+      <p>
+        Predictions are based on JoSAA 2025 historical data and are for
+        reference only. Always verify with the official
+        <a href="https://josaa.admissions.nic.in">JoSAA website</a>.
+      </p>
+    </footer>
+  </body>
+</html>
